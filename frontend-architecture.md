@@ -80,3 +80,11 @@ Prefer a typed discriminated union or a reducer when boolean flags allow
 impossible combinations. Keep accessibility effects explicit: when focus moves,
 what is announced, and how users recover from a failure. A state machine
 library is optional; the specification and tests are not.
+
+## TypeScript adoption
+
+Use strict TypeScript for all maintained JavaScript application code, including
+tests. Use `.tsx` only for JSX. Migrate existing JavaScript in tested slices;
+quarantine tooling that demonstrably cannot run TypeScript, document the reason,
+and avoid using that exception for application logic. Generated output is not
+the source of truth.
