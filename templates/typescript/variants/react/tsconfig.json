@@ -1,0 +1,5 @@
+{
+  "extends": "../../config/tsconfig.browser.json",
+  "compilerOptions": { "resolveJsonModule": true },
+  "include": ["src"]
+}

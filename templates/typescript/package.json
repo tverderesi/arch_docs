@@ -1,0 +1,26 @@
+{
+  "name": "typescript-app",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "check": "pnpm lint && pnpm typecheck && pnpm deps:check && pnpm test && pnpm build",
+    "build": "tsc -p tsconfig.build.json",
+    "deps:check": "depcruise --config .dependency-cruiser.mjs --output-type err-long src",
+    "deps:graph": "depcruise --config .dependency-cruiser.mjs --output-type dot src"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@types/node": "24.12.2",
+    "eslint": "9.39.4",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.59.0",
+    "dependency-cruiser": "18.9.0"
+  }
+}
