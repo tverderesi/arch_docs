@@ -102,3 +102,10 @@ workflow changes; comments listing enum values are not a state-machine spec.
 5. Verify backwards compatibility and deployment. Remove the old path only after
    the new path is proven. Avoid changing infrastructure and business behavior in
    the same rollout unless the change requires it.
+
+## JavaScript runtimes
+
+Use strict TypeScript for all maintained application code and tests running on a
+JavaScript runtime. Treat generated JavaScript as build output. Any tool that
+requires JavaScript syntax in an entry file or config must be documented and kept
+free of domain behavior. Native or non-JavaScript backends retain their language.
