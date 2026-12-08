@@ -1,0 +1,7 @@
+{
+  "demo": {
+    "greeting": "¡Hola, {{name}}!",
+    "language": "Idioma",
+    "title": "Lista de lectura"
+  }
+}
