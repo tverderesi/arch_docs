@@ -109,3 +109,16 @@ Use strict TypeScript for all maintained application code and tests running on a
 JavaScript runtime. Treat generated JavaScript as build output. Any tool that
 requires JavaScript syntax in an entry file or config must be documented and kept
 free of domain behavior. Native or non-JavaScript backends retain their language.
+
+## API documentation
+
+Every supported API needs a discoverable contract. For REST, use OpenAPI to
+cover operations, schemas, authentication, errors, pagination and examples. For
+GraphQL, document fields and arguments in the schema, and provide example
+operations, error semantics and authorization notes. Use the real schema or a
+generated artifact rather than writing two competing sources of truth.
+
+At minimum, document the current interface and verify a representative operation.
+Where the tooling supports it, have CI detect schema drift or incompatible
+changes; test denied access and stable error behavior. Do not add an API spec
+to an app without an API.
