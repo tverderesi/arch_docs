@@ -1,0 +1,7 @@
+# Architecture and tooling guides
+
+- This repository owns the generic [React frontend](frontend-architecture.md), [backend](backend-architecture.md) and [TypeScript tooling starter](templates/typescript/README.md). Use generic examples, not private project details or provider-specific requirements.
+- Keep frontend dependencies inward and backend domain/application ports independent of transport and persistence. For meaningful workflows, describe states, events, guards, effects, invalid transitions and invariants; add tests where a runnable example changes. Keep REST contracts documented with OpenAPI and GraphQL contracts with SDL and examples.
+- Keep the core starter and React overlay separable. Preserve strict TypeScript, small documented tooling exceptions, pinned pnpm, the dependency policy and local CI parity. Use en, pt-BR and es for the React overlay; alphabetize catalog keys at every level and keep placeholder/key parity.
+- Test copied templates in a temporary project using the starter README. With Node 24 / pnpm 10.33.2, run `pnpm install --frozen-lockfile --ignore-scripts` and `pnpm check` for the core. If changing the React overlay, follow its overlay steps, build, and run the documented Playwright test. Verify `pnpm deps:check` and a generated DOT graph for dependency-policy changes.
+- The repo has no root JS app build. Do not describe template-local workflows as root GitHub Actions jobs.
