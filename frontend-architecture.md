@@ -88,3 +88,10 @@ tests. Use `.tsx` only for JSX. Migrate existing JavaScript in tested slices;
 quarantine tooling that demonstrably cannot run TypeScript, document the reason,
 and avoid using that exception for application logic. Generated output is not
 the source of truth.
+
+## Translation lint
+
+Keep translation keys alphabetized at every nesting level. CI verifies that
+English, Brazilian Portuguese, and Spanish have identical message keys and
+interpolation placeholders. Do not silently use fallback strings to hide a
+missing translation. Format dates and numbers with the selected locale.
