@@ -23,6 +23,29 @@ For example, a reading-list feature can use `entities/book.ts`, `service.ts`,
 `pages/ReadingListPage.tsx`, and a small route entry. Start with the layers you
 actually need; don't introduce wrapper files with no responsibility.
 
+## Worked example: load a reading list
+
+Suppose the API sends a list of books with an ID, title and reading status.
+The screen only needs those fields, so the entity parses that subset. The
+service calls the shared HTTP adapter and parses the response before returning
+it; an unexpected response is a service failure, not an empty list.
+
+1. `use-list-query.ts` owns the query key and calls the service. For an
+   account-scoped list, the account is part of the key so different accounts
+   cannot share cached data accidentally.
+2. `store.tsx` exposes the query result and permitted actions instead of
+   copying the books into another state variable.
+3. The page mounts the provider and chooses between loading, error and
+   success. An empty list is a valid success state. The book row renders the
+   translated status label and wires events to the feature Context.
+
+If a filter only changes what is visible within the loaded list, keep its
+selection local and derive the visible rows in a pure function. If the API
+filters or paginates, include those parameters in the query key instead.
+A service test should reject a malformed response; a workflow test should
+distinguish a valid empty list from that failure and verify that changing
+accounts does not display the previous account's books.
+
 ## Rules
 
 - Use strict TypeScript and infer boundary types from Zod schemas. Parse external

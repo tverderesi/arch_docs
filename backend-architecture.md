@@ -52,6 +52,30 @@ worker sends that event after commit; the domain rule never sends email or
 publishes events itself. Map expected domain errors to stable response codes at
 delivery and keep infrastructure error details out of public responses.
 
+### Walk through a race and a retry
+
+Two authorized callers read the same available item at revision 7. Both
+commands pass the domain transition against that snapshot. That check explains
+whether the transition is valid, but it cannot arbitrate the race. The adapter
+commits a write only if the item still belongs to the organization and still
+has revision 7. One write advances the revision; the other returns a conflict.
+Do not turn the conflict into a success or retry against a newer revision on
+the caller's behalf.
+
+Now suppose the winning write commits but its response is lost. If that
+caller retries the same command with the same operation key, authenticate and
+authorize the retry before looking up its recorded result. Return that result
+before treating the original revision as stale. The same key with different
+command data is a conflict. Where the write and outbox row are transactional,
+replaying the result does not create a second row; if the worker can deliver
+the row more than once, the consumer still handles duplicate delivery.
+
+Test the transition with plain domain values, and test denied access with a
+fake port. Use disposable storage for the two-writer race and for a retry
+after a committed write: assert one revision advance, the original outcome on
+replay, and one persisted outbox row. A delivery test checks that the loser
+gets the documented public conflict without database details.
+
 ## State machines and invariants
 
 Document every durable workflow with a transition table or diagram adjacent to
